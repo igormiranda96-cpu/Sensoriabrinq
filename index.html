@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SensoriaBrinq — Brinquedos Sensoriais</title>
+  <meta name="description" content="Brinquedos sensoriais pensados para crianças de todos os perfis — TEA, TDAH, educadores e famílias." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --red: #FF6B6B;
+      --orange: #FF8E53;
+      --yellow: #FFC94A;
+      --green: #A8E6CF;
+      --wpp: #25D366;
+      --dark: #3D2E00;
+      --bg: #FFFBF0;
+      --border: #F0E8D0;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--bg);
+      color: var(--dark);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ─── HEADER ─── */
+    .header {
+      background: linear-gradient(135deg, var(--red) 0%, var(--orange) 30%, var(--yellow) 65%, var(--green) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bubbles { position: absolute; inset: 0; pointer-events: none; }
+    .bubble {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.22;
+      animation: float 6s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(180deg); }
+    }
+
+    .header-inner { padding: 1.5rem 2rem 3.5rem; position: relative; z-index: 2; max-width: 1100px; margin: 0 auto; }
+
+    /* NAV */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2.5rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-family: 'Fredoka One', cursive;
+      font-size: 28px;
+      color: #fff;
+      text-shadow: 2px 2px 0 rgba(0,0,0,0.12);
+      line-height: 1;
+      text-decoration: none;
+    }
+    .logo span {
+      display: block;
+      font-family: 'Nunito', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.85);
+    }
+
+    .nav-links { display: flex; gap: 1.5rem; list-style: none; flex-wrap: wrap; }
+    .nav-links a {
+      color: rgba(255,255,255,0.9);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: #fff; }
+
+    /* HERO */
+    .hero { text-align: center; padding: 1rem 0 0.5rem; }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.28);
+      color: #fff;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 5px 18px;
+      border-radius: 20px;
+      margin-bottom: 1rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .hero h1 {
+      font-family: 'Fredoka One', cursive;
+      font-size: clamp(36px, 8vw, 58px);
+      color: #fff;
+      line-height: 1.1;
+      text-shadow: 3px 3px 0 rgba(0,0,0,0.1);
+      margin-bottom: 1rem;
+    }
+    .hero p {
+      font-size: 17px;
+      color: rgba(255,255,255,0.92);
+      max-width: 500px;
+      margin: 0 auto 2rem;
+      line-height: 1.6;
+      font-weight: 600;
+    }
+    .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+    .btn-primary {
+      background: #fff;
+      color: var(--red);
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 13px 30px;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.15s, box-shadow 0.15s;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 7px 20px rgba(0,0,0,0.16); }
+
+    .btn-wpp {
+      background: var(--wpp);
+      color: #fff;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 13px 30px;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.15s, box-shadow 0.15s;
+      box-shadow: 0 4px 14px rgba(37,211,102,0.35);
+    }
+    .btn-wpp:hover { transform: translateY(-2px); box-shadow: 0 7px 22px rgba(37,211,102,0.5); }
+
+    .wave { display: block; width: 100%; height: 60px; }
+
+    /* ─── SECTIONS ─── */
+    .section { padding: 4rem 2rem; max-width: 1100px; margin: 0 auto; }
+    .section-title { font-family: 'Fredoka One', cursive; font-size: 34px; color: var(--dark); margin-bottom: 4px; }
+    .section-sub { color: #999; font-size: 14px; margin-bottom: 2rem; font-weight: 600; }
+
+    /* CATEGORIES */
+    .categories { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 2rem; }
+    .cat-btn {
+      background: #fff;
+      border: 2px solid var(--yellow);
+      color: #7A5800;
+      padding: 8px 20px;
+      border-radius: 50px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .cat-btn.active, .cat-btn:hover { background: var(--yellow); color: #5A3D00; }
+
+    /* PRODUCTS GRID */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .product-card {
+      background: #fff;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 2px solid var(--border);
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
+    }
+    .product-card:hover { transform: translateY(-5px); box-shadow: 0 12px 30px rgba(0,0,0,0.1); }
+
+    .product-img {
+      height: 145px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 58px;
+      position: relative;
+    }
+
+    .badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 20px;
+      text-transform: uppercase;
+    }
+    .badge-new { background: var(--red); color: #fff; }
+    .badge-fav { background: var(--yellow); color: #7A5800; }
+
+    .product-info { padding: 14px 16px; flex: 1; display: flex; flex-direction: column; }
+    .product-name { font-weight: 700; font-size: 14px; color: var(--dark); margin-bottom: 4px; }
+    .product-desc { font-size: 12px; color: #999; margin-bottom: 10px; line-height: 1.4; flex: 1; }
+    .product-tags { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 10px; }
+    .tag { font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 10px; }
+    .tag-green { background: #E3F8EE; color: #1A7D4C; }
+    .tag-blue { background: #E1EDFF; color: #1A4DAD; }
+    .tag-pink { background: #FFE6F0; color: #C4336B; }
+
+    .product-footer { display: flex; align-items: center; justify-content: space-between; }
+    .price { font-family: 'Fredoka One', cursive; font-size: 22px; color: var(--red); }
+
+    .btn-buy {
+      background: var(--red);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 8px 16px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+      transition: background 0.2s;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-buy:hover { background: #e55555; }
+
+    /* WHY SECTION */
+    .why-section { background: linear-gradient(135deg, #FFF3E0, #FFF9E6); padding: 4rem 2rem; }
+    .why-inner { max-width: 1100px; margin: 0 auto; }
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1.2rem;
+      margin-top: 2rem;
+    }
+    .why-card {
+      background: #fff;
+      border-radius: 18px;
+      padding: 1.5rem 1.25rem;
+      text-align: center;
+      border: 2px solid #FFE9A0;
+      transition: transform 0.2s;
+    }
+    .why-card:hover { transform: translateY(-3px); }
+    .why-icon { font-size: 38px; margin-bottom: 10px; }
+    .why-title { font-weight: 700; font-size: 15px; color: var(--dark); margin-bottom: 6px; }
+    .why-text { font-size: 13px; color: #888; line-height: 1.5; }
+
+    /* TESTIMONIALS */
+    .testimonials { padding: 4rem 2rem; max-width: 1100px; margin: 0 auto; }
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.25rem;
+      margin-top: 2rem;
+    }
+    .testi-card {
+      background: #fff;
+      border-radius: 18px;
+      padding: 1.5rem;
+      border: 2px solid var(--border);
+    }
+    .testi-stars { color: var(--yellow); font-size: 18px; margin-bottom: 8px; }
+    .testi-text { font-size: 13px; color: #555; line-height: 1.7; margin-bottom: 14px; }
+    .testi-author { font-weight: 700; font-size: 14px; color: var(--dark); }
+    .testi-role { font-size: 12px; color: #aaa; }
+
+    /* FOOTER CTA */
+    .footer-cta {
+      background: linear-gradient(135deg, var(--red), var(--yellow));
+      padding: 4rem 2rem;
+      text-align: center;
+    }
+    .footer-cta h2 {
+      font-family: 'Fredoka One', cursive;
+      font-size: clamp(28px, 5vw, 40px);
+      color: #fff;
+      margin-bottom: 0.5rem;
+      text-shadow: 2px 2px 0 rgba(0,0,0,0.08);
+    }
+    .footer-cta p {
+      color: rgba(255,255,255,0.92);
+      font-size: 16px;
+      margin-bottom: 2rem;
+      font-weight: 600;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--dark);
+      color: rgba(255,255,255,0.55);
+      text-align: center;
+      padding: 1.5rem 2rem;
+      font-size: 13px;
+    }
+    footer a { color: rgba(255,255,255,0.7); text-decoration: none; }
+    footer a:hover { color: #fff; }
+
+    /* FLOATING WPP */
+    .wpp-float {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--wpp);
+      color: #fff;
+      border-radius: 50px;
+      padding: 13px 24px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      z-index: 999;
+      animation: wpp-pulse 2.5s ease-in-out infinite;
+    }
+    @keyframes wpp-pulse {
+      0%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,0.4); }
+      50% { box-shadow: 0 4px 32px rgba(37,211,102,0.65); }
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      .hero h1 { font-size: 36px; }
+      .wpp-float span { display: none; }
+      .wpp-float { border-radius: 50%; width: 56px; height: 56px; padding: 0; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="bubbles">
+      <div class="bubble" style="width:90px;height:90px;background:#fff;top:8%;left:4%;animation-delay:0s;"></div>
+      <div class="bubble" style="width:55px;height:55px;background:#FF6B6B;top:55%;left:14%;animation-delay:1s;"></div>
+      <div class="bubble" style="width:130px;height:130px;background:#FFC94A;top:3%;right:6%;animation-delay:2s;"></div>
+      <div class="bubble" style="width:65px;height:65px;background:#A8E6CF;bottom:18%;right:18%;animation-delay:0.5s;"></div>
+      <div class="bubble" style="width:42px;height:42px;background:#fff;bottom:12%;left:38%;animation-delay:1.5s;"></div>
+    </div>
+    <div class="header-inner">
+      <nav>
+        <a href="#" class="logo">
+          🌈 SensoriaBrinq
+          <span>brinquedos sensoriais</span>
+        </a>
+        <ul class="nav-links">
+          <li><a href="#produtos">Produtos</a></li>
+          <li><a href="#sobre">Sobre nós</a></li>
+          <li><a href="#depoimentos">Depoimentos</a></li>
+          <li><a href="https://wa.me/5500000000000" target="_blank">Contato</a></li>
+        </ul>
+      </nav>
+      <div class="hero">
+        <div class="hero-badge">✨ Estimulando sentidos, desenvolvendo futuros</div>
+        <h1>Brincar é aprender<br>com todo o corpo!</h1>
+        <p>Brinquedos sensoriais pensados para crianças de todos os perfis — com amor, cuidado e muita diversão.</p>
+        <div class="hero-btns">
+          <a href="#produtos" class="btn-primary">🎁 Ver produtos</a>
+          <a href="https://wa.me/5500000000000" target="_blank" class="btn-wpp">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Falar no WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+    <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,30 C360,60 1080,0 1440,30 L1440,60 L0,60 Z" fill="#FFFBF0"/>
+    </svg>
+  </header>
+
+  <!-- PRODUCTS -->
+  <section class="section" id="produtos">
+    <h2 class="section-title">🧸 Nossos Produtos</h2>
+    <p class="section-sub">Selecionados com carinho para cada fase e necessidade</p>
+
+    <div class="categories">
+      <button class="cat-btn active" data-cat="todos">Todos</button>
+      <button class="cat-btn" data-cat="tatil">Tátil</button>
+      <button class="cat-btn" data-cat="visual">Visual</button>
+      <button class="cat-btn" data-cat="auditivo">Auditivo</button>
+      <button class="cat-btn" data-cat="tea">TEA &amp; TDAH</button>
+      <button class="cat-btn" data-cat="educadores">Educadores</button>
+    </div>
+
+    <div class="products-grid" id="products-grid">
+
+      <div class="product-card" data-cats="tea tatil">
+        <div class="product-img" style="background:#FFF3E0;">
+          🧊
+          <span class="badge badge-fav">⭐ Favorito</span>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Kit Fidget Sensorial</div>
+          <div class="product-desc">5 brinquedos para mãos inquietas e foco</div>
+          <div class="product-tags">
+            <span class="tag tag-blue">TEA</span>
+            <span class="tag tag-pink">TDAH</span>
+            <span class="tag tag-green">Tátil</span>
+          </div>
+          <div class="product-footer">
+            <span class="price">R$ 79</span>
+            <a href="https://wa.me/5500000000000?text=Olá! Tenho interesse no Kit Fidget Sensorial." target="_blank" class="btn-buy">Comprar</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card" data-cats="tatil">
+        <div class="product-img" style="background:#E8F5FF;">
+          🎨
+          <span class="badge badge-new">Novo</span>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Tapete de Texturas</div>
+          <div class="product-desc">6 texturas diferentes para explorar com os pés e mãos</div>
+          <div class="product-tags">
+            <span class="tag tag-green">Tátil</span>
+            <span class="tag tag-blue">0–3 anos</span>
+          </div>
+          <div class="product-footer">
+            <span class="price">R$ 129</span>
+            <a href="https://wa.me/5500000000000?text=Olá! Tenho interesse no Tapete de Texturas." target="_blank" class="btn-buy">Comprar</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card" data-cats="visual tea">
+        <div class="product-img" style="background:#F0FFF4;">🌊</div>
+        <div class="product-info">
+          <div class="product-name">Tubo de Calmaria</div>
+          <div class="product-desc">Visual hipnótico para regulação emocional</div>
+          <div class="product-tags">
+            <span class="tag tag-pink">Visual</span>
+            <span class="tag tag-blue">TEA</span>
+          </div>
+          <div class="product-footer">
+            <span class="price">R$ 54</span>
+            <a href="https://wa.me/5500000000000?text=Olá! Tenho interesse no Tubo de Calmaria." target="_blank" class="btn-buy">Comprar</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card" data-cats="auditivo">
+        <div class="product-img" style="background:#FFF0F5;">
+          🎵
+          <span class="badge badge-fav">⭐ Favorito</span>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Chocalho Calmante</div>
+          <div class="product-desc">Sons suaves para estimulação auditiva</div>
+          <div class="product-tags">
+            <span class="tag tag-pink">Auditivo</span>
+            <span class="tag tag-green">0–2 anos</span>
+          </div>
+          <div class="product-footer">
+            <span class="price">R$ 48</span>
+            <a href="https://wa.me/5500000000000?text=Olá! Tenho interesse no Chocalho Calmante." target="_blank" class="btn-buy">Comprar</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card" data-cats="tea educadores">
+        <div class="product-img" style="background:#FFFFF0;">🌀</div>
+        <div class="product-info">
+          <div class="product-name">Spinner Silencioso</div>
+          <div class="product-desc">Movimento suave e sem barulho, ideal para sala de aula</div>
+          <div class="product-tags">
+            <span class="tag tag-blue">TDAH</span>
+            <span class="tag tag-green">Escola</span>
+          </div>
+          <div class="product-footer">
+            <span class="price">R$ 39</span>
+            <a href="https://wa.me/5500000000000?text=Olá! Tenho interesse no Spinner Silencioso." target="_blank" class="btn-buy">Comprar</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card" data-cats="tatil educadores">
+        <div class="product-img" style="background:#F5F0FF;">
+          🧩
+          <span class="badge badge-new">Novo</span>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Quebra-Cabeça Tátil</div>
+          <div class="product-desc">Peças com relevos e texturas diferentes para explorar</div>
+          <div class="product-tags">
+            <span class="tag tag-blue">3–6 anos</span>
+            <span class="tag tag-green">Tátil</span>
+          </div>
+          <div class="product-footer">
+            <span class="price">R$ 89</span>
+            <a href="https://wa.me/5500000000000?text=Olá! Tenho interesse no Quebra-Cabeça Tátil." target="_blank" class="btn-buy">Comprar</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <div class="why-section" id="sobre">
+    <div class="why-inner">
+      <h2 class="section-title">💛 Por que a SensoriaBrinq?</h2>
+      <p class="section-sub">Mais do que brinquedos — são ferramentas de desenvolvimento</p>
+      <div class="why-grid">
+        <div class="why-card">
+          <div class="why-icon">🧠</div>
+          <div class="why-title">Base científica</div>
+          <div class="why-text">Produtos selecionados com apoio da terapia ocupacional e neurociência</div>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">🌈</div>
+          <div class="why-title">Para todos os perfis</div>
+          <div class="why-text">Crianças neurotípicas, TEA, TDAH, hipersensíveis e muito mais</div>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">📦</div>
+          <div class="why-title">Entrega rápida</div>
+          <div class="why-text">Envio para todo o Brasil com embalagem cuidadosa e segura</div>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">💬</div>
+          <div class="why-title">Suporte humanizado</div>
+          <div class="why-text">Tire dúvidas pelo WhatsApp com quem entende do assunto</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials" id="depoimentos">
+    <h2 class="section-title">💬 O que falam de nós</h2>
+    <p class="section-sub">Famílias e profissionais que confiam na SensoriaBrinq</p>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-text">"Meu filho com TEA adora o Kit Fidget. Ajudou demais na concentração e na autorregulação. Super indico!"</div>
+        <div class="testi-author">Ana Paula M.</div>
+        <div class="testi-role">Mãe de criança com TEA</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-text">"Uso os produtos com meus pacientes na terapia. Qualidade excelente e atendimento incrível via WhatsApp!"</div>
+        <div class="testi-author">Dr. Renata F.</div>
+        <div class="testi-role">Terapeuta Ocupacional</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-text">"Comprei para a sala de aula e as crianças amaram. O Spinner Silencioso foi um sucesso entre os alunos com TDAH!"</div>
+        <div class="testi-author">Prof. Marcos L.</div>
+        <div class="testi-role">Educador especial</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER CTA -->
+  <div class="footer-cta">
+    <h2>Ficou com dúvida?</h2>
+    <p>Fale com a gente pelo WhatsApp — atendimento rápido e com carinho! 💚</p>
+    <a href="https://wa.me/5500000000000" target="_blank" class="btn-wpp" style="font-size:16px; padding:15px 34px;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Chamar no WhatsApp agora
+    </a>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2024 SensoriaBrinq — Todos os direitos reservados · Feito com 💛 para famílias e educadores</p>
+    <p style="margin-top:6px;"><a href="https://wa.me/5500000000000" target="_blank">WhatsApp</a> · <a href="mailto:contato@sensoriabrinq.com.br">contato@sensoriabrinq.com.br</a></p>
+  </footer>
+
+  <!-- FLOATING WPP -->
+  <a href="https://wa.me/5500000000000" target="_blank" class="wpp-float" aria-label="Falar no WhatsApp">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    <span>WhatsApp</span>
+  </a>
+
+  <script>
+    // Category filter
+    const catBtns = document.querySelectorAll('.cat-btn');
+    const cards = document.querySelectorAll('.product-card');
+
+    catBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        catBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const cat = btn.dataset.cat;
+        cards.forEach(card => {
+          const cats = card.dataset.cats || '';
+          card.style.display = (cat === 'todos' || cats.includes(cat)) ? '' : 'none';
+        });
+      });
+    });
+
+    // Buy button feedback
+    document.querySelectorAll('.btn-buy').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const original = btn.textContent;
+        btn.textContent = '✓ Perfeito!';
+        btn.style.background = '#25D366';
+        setTimeout(() => {
+          btn.textContent = original;
+          btn.style.background = '';
+        }, 1800);
+      });
+    });
+  </script>
+
+</body>
+</html>
